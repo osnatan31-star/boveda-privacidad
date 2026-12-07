@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — Bóveda</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --surface: #14181e;
+    --border: #262c35;
+    --gold: #e6c57a;
+    --text: #f2eee6;
+    --muted: #b3ada2;
+    --dim: #8b857b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 22px 72px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 34px;
+  }
+  .mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #e9cd8a, #c9a35a);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  .mark svg { width: 32px; height: 32px; }
+  h1 { font-size: 27px; margin: 0; letter-spacing: 0.2px; }
+  .updated { color: var(--dim); font-size: 13px; margin-top: 4px; }
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 34px;
+  }
+  h2 {
+    color: var(--gold);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin: 34px 0 10px;
+  }
+  p, li { color: var(--muted); font-size: 15px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  a { color: var(--gold); }
+  strong { color: var(--text); font-weight: 600; }
+  footer {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--dim);
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#14181e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5 4.5 5.4v6.1c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V5.4L12 2.5Z"/>
+        <rect x="9.2" y="10.4" width="5.6" height="4.6" rx="1"/>
+        <path d="M10.3 10.4V9.2a1.7 1.7 0 0 1 3.4 0v1.2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Política de privacidad de Bóveda</h1>
+      <div class="updated">Última actualización: 7 de diciembre de 2026</div>
+    </div>
+  </header>
+
+  <div class="intro">
+    Bóveda es una aplicación Android para guardar fotos, videos y documentos
+    cifrados en tu propio dispositivo. <strong>La app no crea cuentas, no envía
+    tus archivos a ningún servidor y no incluye anuncios, analítica ni
+    rastreadores.</strong> Esta política explica qué hace la app con tus datos y
+    qué control tienes sobre ellos.
+  </div>
+
+  <h2>1. Responsable</h2>
+  <p>
+    Bóveda es una aplicación independiente desarrollada por un particular. Para
+    cualquier consulta sobre privacidad o soporte puedes escribir a
+    <a href="mailto:osnatan24dcm@gmail.com">osnatan24dcm@gmail.com</a>.
+  </p>
+
+  <h2>2. Qué datos trata la app</h2>
+  <ul>
+    <li>
+      <strong>Archivos que tú importas:</strong> fotos, videos y documentos. Se
+      cifran en tu dispositivo y se guardan en el almacenamiento privado de la
+      aplicación. No se suben a Internet.
+    </li>
+    <li>
+      <strong>PIN de acceso:</strong> se guarda únicamente como un hash derivado
+      con PBKDF2-HMAC-SHA256 y una sal aleatoria. La app no almacena el PIN en
+      texto plano.
+    </li>
+    <li>
+      <strong>Clave maestra de cifrado:</strong> se genera aleatoriamente y se
+      guarda en el almacenamiento seguro del sistema Android (Android Keystore a
+      través de <em>flutter_secure_storage</em>). No sale del dispositivo.
+    </li>
+    <li>
+      <strong>Biometría:</strong> la gestiona el sistema operativo. La app solo
+      recibe el resultado de la autenticación (correcta o incorrecta); no accede
+      a tus huellas ni a tu rostro.
+    </li>
+    <li>
+      <strong>Preferencias:</strong> configuración de bloqueo automático,
+      biometría y ajustes de la bóveda, guardados localmente.
+    </li>
+  </ul>
+  <p>
+    La app no recopila identificadores publicitarios, ubicación, contactos,
+    registros de llamadas ni datos de uso. No utiliza servicios de análisis ni
+    SDK publicitarios.
+  </p>
+
+  <h2>3. Acceso a fotos y videos</h2>
+  <p>
+    Para mostrar la galería integrada y permitirte elegir qué guardar, Bóveda
+    solicita permiso de lectura de fotos y videos
+    (<code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code> y, en Android
+    14 o superior, el acceso parcial a elementos seleccionados). Este permiso se
+    usa exclusivamente para mostrar y leer los elementos que eliges importar.
+  </p>
+  <p>
+    La app no copia, sube ni comparte tu galería. Si prefieres no conceder acceso
+    a toda la galería, puedes usar el selector del sistema disponible en la
+    pantalla de importación: en ese caso solo la app recibe los archivos que
+    seleccionas expresamente, y las copias temporales se eliminan al terminar.
+  </p>
+
+  <h2>4. Cómo se protegen los datos</h2>
+  <ul>
+    <li>Los archivos se cifran con AES-256-GCM por bloques de 1 MiB.</li>
+    <li>
+      La clave maestra se guarda en el almacenamiento seguro del sistema y la
+      bóveda se bloquea automáticamente al salir de la app.
+    </li>
+    <li>
+      La app oculta su contenido de las capturas de pantalla, las grabaciones y
+      la vista de aplicaciones recientes.
+    </li>
+    <li>
+      Los archivos viven en el almacenamiento privado de la aplicación, fuera de
+      la galería del sistema y del explorador de archivos.
+    </li>
+    <li>Las copias de seguridad en la nube y la transferencia entre dispositivos están desactivadas.</li>
+  </ul>
+  <p>
+    Ninguna medida de seguridad es infalible. La confidencialidad de tus archivos
+    también depende de que mantengas tu PIN y tu dispositivo protegidos.
+  </p>
+
+  <h2>5. Compartir y guardar copias</h2>
+  <p>
+    Bóveda no comparte nada de forma automática. Solo cuando tú pulsas
+    <em>Compartir</em> o <em>Guardar copia</em> se crea una copia sin cifrar
+    fuera de la bóveda y se entrega a la aplicación que elijas. Esa acción la
+    decides tú y queda sujeta a la política de privacidad de la app de destino.
+    Las copias temporales creadas por la propia app se eliminan al bloquear la
+    bóveda.
+  </p>
+
+  <h2>6. Conservación y eliminación</h2>
+  <p>
+    Tú controlas los datos. Puedes eliminar elementos concretos, borrar toda la
+    bóveda desde <em>Ajustes → Borrar la bóveda permanentemente</em> o
+    desinstalar la app. Al desinstalarla se eliminan los archivos cifrados y la
+    clave maestra del dispositivo. Como la app no tiene servidores ni cuentas,
+    no existe ninguna copia remota que debamos borrar.
+  </p>
+
+  <h2>7. Terceros</h2>
+  <p>
+    La app no vende, alquila ni comparte datos personales con terceros. No
+    integra redes publicitarias, plataformas de análisis ni servicios de
+    seguimiento. Google Play puede tratar datos técnicos relacionados con la
+    distribución de la app conforme a su propia política de privacidad.
+  </p>
+
+  <h2>8. Menores</h2>
+  <p>
+    Bóveda no está dirigida a menores de 18 años y no recopila conscientemente
+    datos de menores. Si crees que un menor ha utilizado la app, puedes borrar
+    sus datos desinstalándola.
+  </p>
+
+  <h2>9. Cambios en esta política</h2>
+  <p>
+    Si cambia el tratamiento de datos, publicaremos la versión actualizada en
+    esta misma URL y en la ficha de Google Play. La fecha de la última revisión
+    aparece al inicio de la página. El uso continuado de la app tras una
+    actualización implica la aceptación de la nueva versión.
+  </p>
+
+  <h2>10. Contacto</h2>
+  <p>
+    Correo de soporte y privacidad:
+    <a href="mailto:osnatan24dcm@gmail.com">osnatan24dcm@gmail.com</a>.
+    Responderemos lo antes posible.
+  </p>
+
+  <footer>
+    Bóveda · Aplicación Android independiente · Esta política se aplica a la
+    versión publicada en Google Play y a las versiones posteriores.
+  </footer>
+</main>
+</body>
+</html>
